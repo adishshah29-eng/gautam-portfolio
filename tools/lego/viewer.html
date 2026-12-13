@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gautam minifigure</title>
+<style>
+html,body{margin:0;height:100%;background:#e9e7ee;font:14px system-ui,sans-serif;color:#222}
+canvas{display:block;width:100%;height:100%}
+.bar{position:fixed;left:16px;top:16px;display:flex;gap:8px;align-items:center}
+.bar button{padding:9px 14px;border-radius:10px;border:0;background:#1b1713;color:#fff;font-weight:600;cursor:pointer}
+.bar span{color:#666}
+</style></head><body>
+<div class="bar"><button id="glb" type="button">Download GLB</button><button id="spin" type="button" aria-pressed="true">Spin</button><span>Drag to turn, scroll to zoom</span></div>
+<script src="three-viewer.js"></script>
+<script src="figure.js"></script>
+<script>
+var r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(r.domElement);
+r.outputColorSpace=THREE.SRGBColorSpace;
+var s=new THREE.Scene(),c=new THREE.PerspectiveCamera(30,1,.1,50);c.position.set(0,-.15,3.3);
+s.add(new THREE.HemisphereLight(0xffffff,0x8a8090,1.6));
+var key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-2,3,4);s.add(key);
+var rim=new THREE.DirectionalLight(0xffffff,1.0);rim.position.set(3,1,-3);s.add(rim);
+s.background=new THREE.Color(0xe9e7ee);
+var fig=buildLegoGautam(THREE);s.add(fig);
+/* the print colours are sRGB: convert for lighting */
+fig.children.forEach(function(m){var a=m.geometry.attributes.color.array;for(var i=0;i<a.length;i++)a[i]=Math.pow(a[i],2.2)});
+var ctl=new THREE.OrbitControls(c,r.domElement);ctl.target.set(0,-.3,0);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;
+function size(){r.setSize(innerWidth,innerHeight,false);c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+(function loop(){requestAnimationFrame(loop);ctl.update();r.render(s,c)})();
+document.getElementById('spin').onclick=function(){ctl.autoRotate=!ctl.autoRotate;this.setAttribute('aria-pressed',ctl.autoRotate)};
+document.getElementById('glb').onclick=function(){
+  new THREE.GLTFExporter().parse(fig,function(buf){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'model/gltf-binary'}));a.download='gautam-minifigure.glb';a.click();
+  },function(e){alert('Export failed: '+e)},{binary:true});
+};
+window.__fig=fig;window.__ctl=ctl;
+</script></body></html>

@@ -1,0 +1,34 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f146722206-960.jpg",
+   "files": [
+    "photo-f146722206-500.jpg",
+    "photo-f146722206-960.jpg"
+   ],
+   "id": "f146722206",
+   "alt": "Buildings in Mumbai 04",
+   "by": "Image35",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Buildings_in_Mumbai_04.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f106140085.jpg",
+   "files": [
+    "photo-f106140085-500.jpg",
+    "photo-f106140085-960.jpg",
+    "photo-f106140085.jpg"
+   ],
+   "id": "f106140085",
+   "alt": "Mumbai, India, Mumbai (Bombay) skyline with high-rises",
+   "by": "Vyacheslav Argenberg",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mumbai,_India,_Mumbai_(Bombay)_skyline_with_high-rises.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

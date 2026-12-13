@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-13T08:21:51.070Z",
+        "reason": "Neutral UI grotesk chosen to match the reference video's interface; user asked for an exact match, font not individually confirmed"
+      }
+    ]
+  }
+}
