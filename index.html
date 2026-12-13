@@ -47,10 +47,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #frame{position:absolute;inset:0;background:var(--dark);will-change:clip-path}
 #glow{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(60% 45% at 50% 108%,rgba(216,240,90,.42),rgba(216,240,90,0) 70%)}
-#hello{position:absolute;left:0;right:0;top:12vh;padding:0 3.2vw;pointer-events:none}
-#hello .intro{display:block;margin:0 0 16px 1vw;color:#9a9aa4;font:500 11px/1 "Space Grotesk",var(--font);letter-spacing:.28em;text-transform:uppercase}
-#hello .name{display:block;color:#777781;font-family:"Space Grotesk","Arial Black",var(--font);font-size:12.4vw;font-weight:700;line-height:.86;letter-spacing:-.075em;white-space:nowrap}
-@media(max-width:800px){#hello{padding:0 4vw;top:13vh}#hello .intro{font-size:9px;margin-bottom:12px;letter-spacing:.22em}#hello .name{font-size:22vw;letter-spacing:-.08em}#hello .name span{display:block}}
+#hello{position:absolute;left:0;right:0;top:10vh;padding:0 3.2vw;pointer-events:none}
+#hello .intro{display:block;margin:0 0 14px 1vw;color:#9a9aa4;font:500 11px/1 "Space Grotesk",var(--font);letter-spacing:.28em;text-transform:uppercase}
+#hello .name{display:flex;align-items:flex-end;gap:2.2vw;color:#777781;font-family:"Space Grotesk","Arial Black",var(--font);font-weight:700;white-space:nowrap}
+#hello .name .first{font-size:17vw;line-height:.84;letter-spacing:-.085em}
+#hello .name .last{font-size:4.6vw;line-height:1;letter-spacing:-.04em;padding-bottom:1.1vw;color:#9a9aa4;font-weight:600}
+@media(max-width:800px){#hello{padding:0 4vw;top:13vh}#hello .intro{font-size:9px;margin-bottom:10px;letter-spacing:.22em}#hello .name{display:block}#hello .name .first{display:block;font-size:24vw}#hello .name .last{display:block;font-size:8.5vw;padding:2.5vw 0 0 1vw}}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.1);
@@ -212,7 +214,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #orbServices:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
 #orbLabels{position:absolute;inset:0;pointer-events:none}
 .orbItem{
-  position:absolute;left:var(--x);top:var(--y);
+  position:absolute;left:50%;top:50%;will-change:left,top;
   display:flex;flex-direction:column;align-items:center;gap:.3em;
   white-space:nowrap;line-height:1.1;opacity:0;color:#f1eff8;
   font:500 clamp(14px,1.9vw,28px)/1.1 var(--font);letter-spacing:-.035em;
@@ -227,10 +229,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #orbLabels.open .orbItem{
   opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1);
   transition:opacity .3s ease var(--delay),transform .55s cubic-bezier(.2,.9,.2,1.15) var(--delay);
-  animation:orbDrift 5.5s ease-in-out var(--delay) infinite alternate;
 }
-@keyframes orbDrift{from{translate:0 0}to{translate:var(--dx) var(--dy)}}
-@media(max-width:800px){.orbItem{left:var(--mx);top:var(--my);font-size:15px}.orbItem.primary{font-size:27px}}
+@media(max-width:800px){.orbItem{font-size:15px}.orbItem.primary{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.orbItem{transition:none!important;animation:none!important}}
 #result{inset:0;top:0;pointer-events:none}
 #metric{position:absolute;pointer-events:none}
@@ -399,7 +399,7 @@ var lerp=function(a,b,t){return a+(b-a)*t};
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ------------------------------------------------ oversized geometric display type */
-$('#hello').innerHTML='<span class="intro">Hello, I&#8217;m</span><span class="name"><span>GAUTAM</span> <span>MEWADA</span></span>';
+$('#hello').innerHTML='<span class="intro">Hello, I&#8217;m</span><span class="name"><span class="first">GAUTAM</span><span class="last">MEWADA</span></span>';
 
 /* ------------------------------------------------ clock (Mumbai time) */
 var clockEl=$('#clock');
@@ -694,12 +694,49 @@ document.addEventListener('keydown',function(event){
 });
 window.addEventListener('blur',()=>revealServices(false));
 
+/* Service labels roam the whole window while the sphere is hovered. */
+const roamers=$$('.orbItem',orbLabels).map(function(el,i){
+  const a=random()*tau;
+  return {el:el,x:0,y:0,vx:Math.cos(a),vy:Math.sin(a),sp:.8+.5*random(),ph:random()*tau,rot:(random()-.5)*14,placed:false,i:i};
+});
+function roamBounds(){return innerWidth<=800?[innerWidth*.23,innerWidth*.77,innerHeight*.36,innerHeight*.74]:[innerWidth*.12,innerWidth*.88,innerHeight*.4,innerHeight*.86]}
+function roamPlace(){
+  const b=roamBounds();
+  roamers.forEach(function(r){
+    const u=(r.i*.382+.11)%1,v=(r.i*.618+.17)%1;
+    r.x=lerp(b[0],b[1],u);r.y=lerp(b[2],b[3],v);r.placed=true;
+  });
+}
+function roamStep(dt,time){
+  const b=roamBounds(),mobile=innerWidth<=800,speed=(mobile?32:56);
+  roamers.forEach(function(r){
+    r.x+=(r.vx*speed*r.sp+Math.sin(time*.6+r.ph)*9)*dt;
+    r.y+=(r.vy*speed*r.sp+Math.cos(time*.5+r.ph)*7)*dt;
+    if(r.x<b[0]){r.x=b[0];r.vx=Math.abs(r.vx)}if(r.x>b[1]){r.x=b[1];r.vx=-Math.abs(r.vx)}
+    if(r.y<b[2]){r.y=b[2];r.vy=Math.abs(r.vy)}if(r.y>b[3]){r.y=b[3];r.vy=-Math.abs(r.vy)}
+  });
+  const rx=innerWidth*(mobile?.3:.17),ry=innerHeight*(mobile?.085:.15);
+  for(let i=0;i<roamers.length;i++)for(let j=i+1;j<roamers.length;j++){
+    const a=roamers[i],c=roamers[j],dx=a.x-c.x,dy=a.y-c.y;
+    if((dx*dx)/(rx*rx)+(dy*dy)/(ry*ry)<1){
+      const nx=dx>=0?1:-1,ny=dy>=0?1:-1;
+      a.vx=Math.abs(a.vx)*nx;c.vx=-Math.abs(c.vx)*nx;a.vy=Math.abs(a.vy)*ny;c.vy=-Math.abs(c.vy)*ny;
+      a.x+=nx*.6;c.x-=nx*.6;a.y+=ny*.6;c.y-=ny*.6;
+    }
+  }
+  roamers.forEach(function(r){
+    r.el.style.left=r.x+'px';r.el.style.top=r.y+'px';
+    r.el.style.setProperty('--r',(r.rot+Math.sin(time*.4+r.ph)*4)+'deg');
+  });
+}
 function heroPose(){
   const aspect=W/Hh;
-  return [.5,W<=800?.56:.6,Math.min(aspect*.375,W<=800?.19:.26)];
+  return [.5,W<=800?.585:.65,Math.min(aspect*.375,W<=800?.18:.235)];
 }
 
-function updateServices(scroll,dt){
+function updateServices(scroll,dt,time){
+  if(!roamers[0].placed){roamPlace();roamStep(0,0)}
+  if(orbOpen&&!reduce)roamStep(dt,time);
   const available=scroll<.018;
   if(orbButton.hidden===available){
     orbButton.hidden=!available;
@@ -747,7 +784,7 @@ function updateArtwork(scroll,chapter,dt,time){
   // Keep the information readable throughout each transition.
   result.style.opacity=showInformation?1:0;
   result.style.visibility=showInformation?'visible':'hidden';
-  updateServices(scroll,dt);
+  updateServices(scroll,dt,time);
   if(!renderer)return;
   if(activePair!==pair){
     geometry.setAttribute('sourceShape',attributes[pair]);
