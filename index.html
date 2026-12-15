@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-#spacer{height:1100vh}
+#spacer{height:1260vh}
 #stage{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #stage a,#stage button{pointer-events:auto}
 
@@ -129,6 +129,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .col{position:absolute;top:13vh;opacity:0;visibility:hidden;width:min(430px,38vw)}
 #col3{right:5vw}
 #col4{left:5vw}
+#colP{right:5vw;width:min(470px,40vw)}
 .col .chips{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .col h2{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.025em;font-weight:500}
 .col h2 span{color:var(--muted)}
@@ -167,6 +168,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rolelist div{display:flex;justify-content:space-between;color:#b9b9be;font-size:11.5px}
 .rolelist b{color:#f0f0f2;font-weight:500}
 
+/* ---------- projects scene (placeholder cards) ---------- */
+.projlist{display:grid;gap:8px}
+.proj{position:relative;display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center;padding:8px;border-radius:11px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.14)}
+.proj[hidden]{display:none}
+.proj .thumb{height:58px;border-radius:8px;background:repeating-linear-gradient(135deg,#1f1f23 0 6px,#26262b 6px 12px);display:grid;place-items:center;color:var(--muted);font-size:9.5px;text-align:center;line-height:1.2}
+.proj b{display:block;font-weight:600;font-size:13px;color:#f0f0f2}
+.proj .meta{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.proj .stats{display:flex;gap:14px;margin-top:6px}
+.proj .stats em{font-style:normal;font-size:12px;color:#f0f0f2;font-variant-numeric:tabular-nums}
+.proj .stats small{display:block;font-size:9.5px;color:var(--muted)}
+.proj .tag{position:absolute;top:8px;right:8px;height:18px;padding:0 7px;border-radius:999px;background:rgba(201,184,255,.18);color:#d9ccff;font-size:9.5px;font-weight:600;display:inline-flex;align-items:center}
+.projnote{margin-top:8px;color:var(--muted);font-size:11px}
+
 #close{position:absolute;left:0;right:0;top:15vh;text-align:center;opacity:0;visibility:hidden;padding:0 5vw}
 #close h2{font-size:clamp(32px,5.4vw,76px);line-height:1;letter-spacing:-.035em;font-weight:500}
 #close h2 span{color:var(--muted)}
@@ -186,6 +200,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .col p.body{font-size:13px;margin:10px 0}
   .col .keys,.col .card+.card{display:none}
   .browser .view{height:96px}
+  .proj:nth-child(n+3){display:none}
+  .proj .thumb{height:46px}
+  #colP{width:auto}
   .axis{height:112px}
   .panel.hide-m{display:none}
   .composer{left:4vw!important;width:92vw;top:66vh!important}
@@ -268,10 +285,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <nav aria-label="Sections">
     <button type="button" data-go="0.34">Services</button>
     <button type="button" data-go="0.63">Websites</button>
-    <button type="button" data-go="0.85">Experience</button>
+    <button type="button" data-go="0.83">Projects</button>
+    <button type="button" data-go="1.05">Experience</button>
   </nav>
   <a class="btn cv" href="assets/Gautam-CV.pdf" download>Download CV</a>
-  <a class="btn book" href="#book" data-go="1">Book a call</a>
+  <a class="btn book" href="#book" data-go="1.2">Book a call</a>
 </nav>
 
 <div id="spacer"></div>
@@ -352,6 +370,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <img src="assets/icons/react.svg" alt="React"><img src="assets/icons/wordpress.svg" alt="WordPress"><img src="assets/icons/shopify.svg" alt="Shopify"></div></div>
   </section>
 
+  <!-- COLUMN P: projects (globe stays on the left, like Websites). Everything here is a PLACEHOLDER until Gautam returns CONTENT-QUESTIONNAIRE.md section 6. -->
+  <section class="col" id="colP" aria-label="Projects">
+    <div class="chips" data-i="0"><span class="chip"><span class="dot"></span>Projects</span><span class="chip ghost">Case studies</span></div>
+    <!-- SLOT: headline is the suggestion from Q6.A -->
+    <h2 data-i="1">Work I have shipped. <span>Results I can show.</span></h2>
+    <p class="body" data-i="2">Launches, websites and automations, each with the challenge, what I did and the result.</p>
+    <div class="keys" data-i="3"><span class="chip">Challenge</span><span class="chip">What I did</span><span class="chip">Result</span></div>
+    <div class="card" data-i="4">
+      <h3>Selected projects <span class="seg" role="group" aria-label="Project type">
+        <button type="button" aria-pressed="true" data-v="all">All</button><button type="button" aria-pressed="false" data-v="campaign">Campaigns</button><button type="button" aria-pressed="false" data-v="website">Websites</button></span></h3>
+      <div class="projlist" id="projlist">
+        <!-- SLOT x3: copy one <article class="proj"> per project. Fill from section 6 (P1.1 to P1.13). Stats stay "—" until real numbers arrive. -->
+        <article class="proj" data-type="campaign"><div class="thumb">Cover image<br>(P1.12)</div>
+          <div><b>Project name</b><span class="meta">Client · Location · Year</span>
+          <div class="stats"><em>—<small>Leads</small></em><em>—<small>Cost per lead</small></em><em>—<small>Site visits</small></em></div></div><span class="tag">Campaign</span></article>
+        <article class="proj" data-type="website"><div class="thumb">Cover image<br>(P2.12)</div>
+          <div><b>Project name</b><span class="meta">Client · Location · Year</span>
+          <div class="stats"><em>—<small>Page speed</small></em><em>—<small>Conversion</small></em><em>—<small>Form fills</small></em></div></div><span class="tag">Website</span></article>
+        <article class="proj" data-type="campaign"><div class="thumb">Cover image<br>(P3.12)</div>
+          <div><b>Project name</b><span class="meta">Client · Location · Year</span>
+          <div class="stats"><em>—<small>Leads</small></em><em>—<small>Cost per lead</small></em><em>—<small>Bookings</small></em></div></div><span class="tag">Campaign</span></article>
+      </div>
+      <div class="projnote">Placeholder cards. Real projects and numbers go here.</div>
+    </div>
+  </section>
+
   <!-- COLUMN 4: experience (globe on the right) -->
   <section class="col" id="col4" aria-label="Experience">
     <div class="chips" data-i="0"><span class="chip"><span class="dot"></span>Experience</span><span class="chip ghost">Four years</span></div>
@@ -429,10 +473,21 @@ tick();setInterval(tick,1000);
     shop:'<b class="h" style="width:34%"></b><div class="grid" style="grid-template-columns:repeat(4,1fr);height:74px"><b></b><b></b><b></b><b></b></div><b class="t"></b>'
   };
   view.innerHTML=V.landing;
-  $$('.seg button').forEach(function(b){
+  $$('#col3 .seg button').forEach(function(b){
     b.addEventListener('click',function(){
-      $$('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      $$('#col3 .seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
       view.style.opacity=0;setTimeout(function(){view.innerHTML=V[b.dataset.v];view.style.opacity=1},140);
+    });
+  });
+})();
+
+/* ------------------------------------------------ project filter (placeholder cards) */
+(function(){
+  var btns=$$('#colP .seg button'),cards=$$('#projlist .proj');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      cards.forEach(function(c){c.hidden=b.dataset.v!=='all'&&c.dataset.type!==b.dataset.v});
     });
   });
 })();
@@ -649,14 +704,20 @@ try{
   console.warn('Particle graphics unavailable',error);
 }
 
-// Hero results occupy the first 36% of scroll. Later chapters keep their original timings.
-const resultsEnd=.36;
-function chapterPosition(scroll){
-  return scroll<resultsEnd ? scroll*.20/resultsEnd : .20+(scroll-resultsEnd)*.80/(1-resultsEnd);
-}
-function scrollPosition(chapter){
-  return chapter<.20 ? chapter*resultsEnd/.20 : resultsEnd+(chapter-.20)*(1-resultsEnd)/.80;
-}
+// Scroll mapping. Chapter positions (pn) run 0 to 1.2. The hero takes 360vh for chapters 0 to .2,
+// then every chapter unit costs 800vh. The Projects scene is a pause of GAP chapters inserted at HOLD:
+// the older scenes freeze there (globe stays left, as for Websites) while Projects plays on pn.
+const HERO=360,PER=800,GAP=.20,HOLD=.705;
+const TOT=HERO+PER*(1+GAP-.2);
+function chapterPosition(scroll){var v=scroll*TOT;return v<HERO?v/HERO*.2:.2+(v-HERO)/PER}
+function scrollPosition(pn){return (pn<.2?pn/.2*HERO:HERO+(pn-.2)*PER)/TOT}
+function toOld(pn){return pn<HOLD?pn:pn<HOLD+GAP?HOLD:pn-GAP}
+function toNew(c){return c<HOLD?c:c+GAP}
+// The earlier scenes were timed against the old scroll fraction ("legacy"). These convert between the two.
+function legacyScroll(c){return c<.20?c*.36/.20:.36+(c-.20)*.64/.80}
+function legacyChapter(L){return L<.36?L*.20/.36:.20+(L-.36)*.80/.64}
+function fromLegacy(L){return scrollPosition(toNew(legacyChapter(L)))}
+let legacy=0;
 const orbButton=$('#orbServices');
 const orbLabels=$('#orbLabels');
 let orbOpen=false, orbSpread=0;
@@ -750,7 +811,7 @@ function updateServices(scroll,dt,time){
 
 let previousMetric=-2;
 nextResult.addEventListener('click',function(){
-  const destination=scrollProgress<.051?.10:scrollProgress<.151?.20:scrollProgress<.251?.30:scrollPosition(.36);
+  const destination=legacy<.051?fromLegacy(.10):legacy<.151?fromLegacy(.20):legacy<.251?fromLegacy(.30):scrollPosition(.36);
   lastInput=performance.now();
   goTo(destination);
 });
@@ -852,8 +913,8 @@ function acrossGlobe(chapter){
 
 /* ------------------------------------------------ elements */
 var hint=$('#hint'),frame=$('#frame'),glow=$('#glow'),hello=$('#hello'),s1=$('#s1'),cardTitle=$('#cardTitle'),pill=$('#pill');
-var panels=$$('.panel'),col3=$('#col3'),col4=$('#col4'),close=$('#close'),foot=$('#foot'),typed=$('#typed');
-var col3i=$$('[data-i]',col3),col4i=$$('[data-i]',col4);
+var panels=$$('.panel'),col3=$('#col3'),colP=$('#colP'),col4=$('#col4'),close=$('#close'),foot=$('#foot'),typed=$('#typed');
+var col3i=$$('[data-i]',col3),colPi=$$('[data-i]',colP),col4i=$$('[data-i]',col4);
 var TYPE='Plan the launch campaign for a new tower in Mumbai';
 
 var W=innerWidth,Hh=innerHeight,DPR=1;
@@ -879,9 +940,9 @@ addEventListener('pointermove',function(e){hasPtr=true;mx=e.clientX/W*2-1;my=-(e
 var target=0,p=0;
 var maxY=function(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)};
 var sy=scrollY,ty=scrollY,lastInput=0,dir=1,snapping=false,ownScroll=false,holdUntil=0;
-var RESTS=[0,.10,.20,.30,...[.36,.64,.87,1].map(scrollPosition)];
-var ZONES=[[.018,.084],[.119,.183],[.219,.283],[.335,scrollPosition(.31)],
-  ...[[.41,.59],[.69,.83],[.92,.995]].map(zone=>zone.map(scrollPosition))];
+var RESTS=[0,...[.10,.20,.30].map(fromLegacy),...[.36,.64,.83,1.07,1.2].map(scrollPosition)];
+var ZONES=[[.018,.084],[.119,.183],[.219,.283]].map(z=>z.map(fromLegacy)).concat([[fromLegacy(.335),scrollPosition(.31)]],
+  [[.41,.59],[.68,.78],[.87,1.03],[1.12,1.195]].map(zone=>zone.map(scrollPosition)));
 function readScroll(){
   target=clamp(scrollY/maxY(),0,1);
   if(Math.abs(scrollY-sy)>3&&!ownScroll){
@@ -945,7 +1006,8 @@ function frameLoop(now){
   scrollStep(now,dt);
   scrollProgress=reduce?target:lerp(scrollProgress,target,Math.min(1,dt*7));
   if(Math.abs(target-scrollProgress)<.00005)scrollProgress=target;
-  p=chapterPosition(scrollProgress);
+  var pn=chapterPosition(scrollProgress);
+  p=toOld(pn);legacy=legacyScroll(p);
 
   /* card shrink: 1 hero -> card -> back to full */
   var c=sm(seg(p,.20,.262))*(1-sm(seg(p,.452,.515)));
@@ -957,7 +1019,7 @@ function frameLoop(now){
   pill.style.background=c>.5?'rgba(40,40,44,.86)':'rgba(40,40,44,.72)';
 
   /* hero copy leaves */
-  var hOut=reduce?Number(scrollProgress>=.051):sm(seg(scrollProgress,.018,.069));
+  var hOut=reduce?Number(legacy>=.051):sm(seg(legacy,.018,.069));
   var heroO=1-hOut;
   hint.style.opacity=heroO*(1-seg(p,0,.05));hello.style.opacity=heroO;hello.style.filter='blur('+(hOut*14)+'px)';
   s1.style.opacity=heroO;s1.style.filter='blur('+(hOut*10)+'px)';s1.style.visibility=heroO>.01?'visible':'hidden';
@@ -979,15 +1041,17 @@ function frameLoop(now){
   if(typed.dataset.n!=tl){typed.dataset.n=tl;typed.textContent=TYPE.slice(0,tl)}
 
   /* columns and close */
-  var e3=seg(p,.555,.625),x3=seg(p,.715,.752);
+  var e3=seg(p,.555,.625),x3=seg(pn,.715,.752);
   show(col3,e3>0&&x3<1?1:0);stagger(col3i,e3,x3);
+  var eP=seg(pn,.745,.805),xP=seg(pn,.85,.89);
+  show(colP,eP>0&&xP<1?1:0);stagger(colPi,eP,xP);
   var e4=seg(p,.80,.865),x4=seg(p,.915,.942);
   show(col4,e4>0&&x4<1?1:0);stagger(col4i,e4,x4);
   var e5=sm(seg(p,.945,.985));
   show(close,e5);close.style.transform='translateY('+((1-e5)*24)+'px)';
   show(foot,sm(seg(p,.965,1)));
 
-  updateArtwork(scrollProgress,p,dt,reduce?0:clock);
+  updateArtwork(legacy,p,dt,reduce?0:clock);
 }
 requestAnimationFrame(frameLoop);
 })();
