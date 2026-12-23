@@ -175,6 +175,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #close .actions a{height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:12px;font-weight:600}
 #close .primary{background:var(--accent);color:var(--accent-ink)}
 #close .second{background:rgba(255,255,255,.12)}
+#close .direct{max-width:none;margin:18px auto 0}
+#close .direct a{color:#f0f0f2;text-decoration:underline;text-underline-offset:3px}
 #foot{position:absolute;left:0;right:0;bottom:0;padding:26px 5vw 12px;text-align:center;font-size:11px;color:#a9a9ae;opacity:0;visibility:hidden;background:linear-gradient(to top,rgba(7,7,7,.92),rgba(7,7,7,0))}
 #foot a{text-decoration:underline;text-underline-offset:2px}
 
@@ -377,10 +379,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2>Let's fill <span>your next launch.</span></h2>
     <p>Tell me about the project and I reply with how I would run it. English, Hindi or German.</p>
     <div class="actions" id="book">
-      <!-- CONTACT SLOT: replace the placeholder address once Gautam confirms what to publish -->
-      <a class="primary" href="mailto:hello@gautam.example">Book a call</a>
+      <a class="primary" href="mailto:mewadagautam@gmail.com?subject=Book%20a%20call">Book a call</a>
+      <a class="second" href="https://wa.me/918828063384" target="_blank" rel="noopener">WhatsApp</a>
       <a class="second" href="assets/Gautam-CV.pdf" download>Download CV</a>
     </div>
+    <p class="direct"><a href="mailto:mewadagautam@gmail.com">mewadagautam@gmail.com</a> · <a href="tel:+918828063384">+91 88280 63384</a></p>
   </section>
   <div id="foot">© 2026 Gautam Mewada · Mumbai · Photographs via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; product names and logos are trademarks of their owners</div>
 </div>
