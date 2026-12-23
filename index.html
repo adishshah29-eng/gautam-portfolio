@@ -317,7 +317,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div id="frame">
     <div id="glow"></div>
     <div id="hello" aria-hidden="true"></div>
-    <canvas id="gl" role="img" aria-label="Interactive particle artwork illustrating how I work: plan, build, improve."></canvas>
+    <canvas id="gl" role="img" aria-label="Campaign results: approximately 1.5 crore rupees in ad spend, approximately 3.5 crore rupees in revenue, and an estimated 15 to 20 thousand leads."></canvas>
     <button type="button" id="orbServices" hidden aria-expanded="false" aria-label="Explore marketing services" aria-controls="orbLabels">
     </button>
     <span id="orbLabels" aria-hidden="true">
@@ -327,7 +327,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <span class="orbItem" style="--x:24%;--y:66%;--mx:28%;--my:68%;--r:-5deg;--delay:265ms;--dx:-8px;--dy:-9px"><img src="assets/icons/whatsapp.svg" alt="">WhatsApp<small>Automation</small></span>
       <span class="orbItem" style="--x:71%;--y:87%;--mx:60%;--my:73%;--r:3deg;--delay:300ms;--dx:7px;--dy:-8px"><img src="assets/icons/react.svg" alt="">Landing pages<small>Design &amp; build</small></span>
     </span>
-    <div id="result" role="status" aria-live="polite" aria-atomic="true"><div id="metric"><span></span><strong></strong><p></p><em id="orbTip"></em><button type="button" id="nextResult" hidden>Next step &darr;</button></div></div>
+    <div id="result" role="status" aria-live="polite" aria-atomic="true"><div id="metric"><span></span><strong></strong><p></p><em id="orbTip"></em><button type="button" id="nextResult" hidden>Next result &darr;</button></div></div>
 
     <div id="s1">
       <div class="row"><span class="chip"><span class="dot"></span>Performance Marketing &amp; Growth Strategy</span><span class="chip ghost">Mumbai, India</span></div>
@@ -545,11 +545,10 @@ const caption = result.querySelector('#metric span');
 const metricBox = $('#metric');
 const explanation = result.querySelector('p');
 const nextResult = $('#nextResult');
-// The three result figures are on HOLD until verified (Q3), so this is a process illustration, not results.
 const metrics = [
-  ['Plan.', 'How I work \u00b7 1 of 3', 'Understand the business, buyer and objective.'],
-  ['Build.', 'How I work \u00b7 2 of 3', 'Develop the campaign, creative and digital experience.'],
-  ['Improve.', 'How I work \u00b7 3 of 3', 'Measure lead quality, follow-up and business outcomes.']
+  ['\u2248\u20b91.5 Cr', 'Ad spend managed', 'Campaign budgets managed across paid advertising.'],
+  ['15\u201320K', 'Estimated leads generated', 'Enquiries generated through paid campaigns.'],
+  ['\u2248\u20b93.5 Cr', 'Revenue generated', 'Approximately 3.5 crore rupees in revenue generated.']
 ];
 const tau = 2*Math.PI;
 const count = innerWidth < 800 ? 7800 : 22400;
@@ -886,10 +885,10 @@ function updateArtwork(scroll,chapter,dt,time){
     caption.textContent=hasMetric?metrics[metric][1]:'';
     explanation.textContent=hasMetric?metrics[metric][2]:'';
     nextResult.hidden=intro;
-    nextResult.innerHTML=intro?'':metric===2?'Explore my services &darr;':'Next step &darr;';
+    nextResult.innerHTML=intro?'':metric===2?'Explore my services &darr;':'Next result &darr;';
     canvas.setAttribute('aria-label',hasMetric
       ?metrics[metric][0]+' '+metrics[metric][1]
-      :intro?'Interactive particle sphere. Hover for services, scroll to see how I work.':'Particle artwork');
+      :intro?'Interactive particle sphere. Hover for services, scroll for campaign results.':'Particle artwork');
   }
   // Keep the information readable throughout each transition.
   result.style.opacity=showInformation?1:0;
