@@ -67,6 +67,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #s1 h1 span{color:var(--muted)}
 #s1 p{margin-top:10px;font-size:13px;color:#b9b9be}
 #s1 .row{flex-wrap:wrap}
+#s1 .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#s1 .cta a{height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:11px;font-weight:600;font-size:13.5px}
+#s1 .cta .primary{background:var(--accent);color:var(--accent-ink)}
+#s1 .cta .second{background:rgba(255,255,255,.14)}
 #s1 p.chan{color:var(--muted);font-size:14px}
 
 #hint{position:absolute;right:3.2vw;bottom:5.5vh;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
@@ -232,6 +236,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   position:absolute;top:72%;left:0;right:0;text-align:center;opacity:0;
   color:#f7f6ff;pointer-events:none;font-variant-numeric:tabular-nums;
 }
+#result button[hidden]{display:none}
 #result strong{display:block;font:600 clamp(36px,min(8vw,9vh),104px)/1.04 "Space Grotesk",var(--font);letter-spacing:-.06em}
 #result span{display:block;margin-top:10px;color:#d6d2e4;font-size:clamp(11px,1vw,15px);letter-spacing:.16em;text-transform:uppercase}
 @media(max-height:480px){#result span{margin-top:4px}#result strong{font-size:9vh}}
@@ -285,7 +290,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   #result[data-m="1"] #metric{left:0;right:0;margin:0;top:13%;width:auto;text-align:center}
   #result p,#result[data-m="1"] p{margin-left:auto;margin-right:auto;max-width:32ch;margin-top:9px}
   #result button{margin-top:12px}
-  #result[data-intro="true"] #metric{bottom:21vh}
+  #result[data-intro="true"] #metric{bottom:max(27vh,214px)}
 }
 @media(max-height:480px){#result[data-m] #metric{top:12%}#result p{margin-top:5px}#result button{margin-top:6px}}
 </style>
@@ -322,16 +327,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <span class="orbItem" style="--x:24%;--y:66%;--mx:28%;--my:68%;--r:-5deg;--delay:265ms;--dx:-8px;--dy:-9px"><img src="assets/icons/whatsapp.svg" alt="">WhatsApp<small>Automation</small></span>
       <span class="orbItem" style="--x:71%;--y:87%;--mx:60%;--my:73%;--r:3deg;--delay:300ms;--dx:7px;--dy:-8px"><img src="assets/icons/react.svg" alt="">Landing pages<small>Design &amp; build</small></span>
     </span>
-    <div id="result" role="status" aria-live="polite" aria-atomic="true"><div id="metric"><span></span><strong></strong><p></p><em id="orbTip"></em><button type="button" id="nextResult">See how I work &darr;</button></div></div>
+    <div id="result" role="status" aria-live="polite" aria-atomic="true"><div id="metric"><span></span><strong></strong><p></p><em id="orbTip"></em><button type="button" id="nextResult" hidden>Next step &darr;</button></div></div>
 
     <div id="s1">
       <div class="row"><span class="chip"><span class="dot"></span>Performance Marketing &amp; Growth Strategy</span><span class="chip ghost">Mumbai, India</span></div>
       <h1>I build the systems behind growth.</h1>
       <p class="chan">Meta · Google · LinkedIn · WhatsApp · Web · AI</p>
       <p>From the first impression to the next business opportunity, I connect strategy, creative, performance marketing and technology.</p>
+      <div class="cta"><a class="primary" href="https://wa.me/918828063384?text=Hi%20Gautam%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">Contact me</a><a class="second" href="https://theleadcompany.vercel.app/" target="_blank" rel="noopener">The Lead Company &#8599;</a></div>
     </div>
 
-    <div id="hint" aria-hidden="true">Scroll</div>
     <div id="cardTitle">
       <span class="chip"><span class="dot"></span>Services</span>
       <h2>Every channel. <span>One objective.</span></h2>
@@ -880,7 +885,8 @@ function updateArtwork(scroll,chapter,dt,time){
     amount.textContent=hasMetric?metrics[metric][0]:'';
     caption.textContent=hasMetric?metrics[metric][1]:'';
     explanation.textContent=hasMetric?metrics[metric][2]:'';
-    nextResult.innerHTML=intro?'See how I work &darr;':metric===2?'Explore my services &darr;':'Next step &darr;';
+    nextResult.hidden=intro;
+    nextResult.innerHTML=intro?'':metric===2?'Explore my services &darr;':'Next step &darr;';
     canvas.setAttribute('aria-label',hasMetric
       ?metrics[metric][0]+' '+metrics[metric][1]
       :intro?'Interactive particle sphere. Hover for services, scroll to see how I work.':'Particle artwork');
@@ -955,7 +961,7 @@ function acrossGlobe(chapter){
 }
 
 /* ------------------------------------------------ elements */
-var hint=$('#hint'),frame=$('#frame'),glow=$('#glow'),hello=$('#hello'),s1=$('#s1'),cardTitle=$('#cardTitle'),pill=$('#pill');
+var frame=$('#frame'),glow=$('#glow'),hello=$('#hello'),s1=$('#s1'),cardTitle=$('#cardTitle'),pill=$('#pill');
 var panels=$$('.panel'),col3=$('#col3'),colP=$('#colP'),col4=$('#col4'),colA=$('#colA'),close=$('#close'),foot=$('#foot'),typed=$('#typed');
 var col3i=$$('[data-i]',col3),colPi=$$('[data-i]',colP),col4i=$$('[data-i]',col4),colAi=$$('[data-i]',colA);
 var TYPE='Plan a launch. Reach the right buyers. Measure what matters.';
@@ -1064,7 +1070,7 @@ function frameLoop(now){
   /* hero copy leaves */
   var hOut=reduce?Number(legacy>=.051):sm(seg(legacy,.018,.069));
   var heroO=1-hOut;
-  hint.style.opacity=heroO*(1-seg(p,0,.05));hello.style.opacity=heroO;hello.style.filter='blur('+(hOut*14)+'px)';
+  hello.style.opacity=heroO;hello.style.filter='blur('+(hOut*14)+'px)';
   s1.style.opacity=heroO;s1.style.filter='blur('+(hOut*10)+'px)';s1.style.visibility=heroO>.01?'visible':'hidden';
   var ct=sm(seg(p,.235,.272))*(1-sm(seg(p,.425,.45)));
   cardTitle.style.opacity=ct;
