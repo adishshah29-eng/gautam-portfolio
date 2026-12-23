@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gautam Mewada | Real estate performance marketing, Mumbai</title>
-<meta name="description" content="Meta, Google, LinkedIn and WhatsApp campaigns, plus the websites they land on, for Mumbai property launches. Four years in marketing and web.">
-<meta property="og:title" content="Gautam Mewada | Real estate performance marketing, Mumbai">
-<meta property="og:description" content="Campaigns and websites that turn property enquiries into site visits.">
+<title>Gautam Mewada | Performance Marketing, Growth &amp; Technology</title>
+<meta name="description" content="Performance marketing, creative direction and digital solutions, with a focus on real estate growth, lead journeys and business outcomes.">
+<meta property="og:title" content="Gautam Mewada | Performance Marketing, Growth &amp; Technology">
+<meta property="og:description" content="Performance marketing, creative direction and digital solutions, with a focus on real estate growth, lead journeys and business outcomes.">
 <meta name="theme-color" content="#070707">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +65,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #s1 .row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 #s1 h1{font-size:clamp(20px,2.1vw,28px);line-height:1.12;font-weight:500;letter-spacing:-.02em}
 #s1 h1 span{color:var(--muted)}
+#s1 p{margin-top:10px;font-size:13px;color:#b9b9be}
+#s1 .row{flex-wrap:wrap}
+#s1 p.chan{color:var(--muted);font-size:14px}
 
 #hint{position:absolute;right:3.2vw;bottom:5.5vh;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
 #hint::after{content:"";width:1px;height:28px;background:linear-gradient(var(--muted),transparent);animation:hint 1.8s ease-in-out infinite}
@@ -75,6 +78,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #cardTitle .chip{margin-bottom:10px}
 #cardTitle h2{font-size:clamp(15px,1.5vw,20px);font-weight:500;line-height:1.2;letter-spacing:-.01em}
 #cardTitle h2 span{color:var(--muted);display:block}
+#cardTitle p{margin:8px auto 0;max-width:34ch;font-size:12px;color:#a9a9b0}
 
 /* ---------- nav pill ---------- */
 #pill{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;
@@ -168,18 +172,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rolelist div{display:flex;justify-content:space-between;color:#b9b9be;font-size:11.5px}
 .rolelist b{color:#f0f0f2;font-weight:500}
 
-/* ---------- projects scene (placeholder cards) ---------- */
+/* ---------- projects scene ---------- */
 .projlist{display:grid;gap:8px}
-.proj{position:relative;display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center;padding:8px;border-radius:11px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.14)}
-.proj[hidden]{display:none}
-.proj .thumb{height:58px;border-radius:8px;background:repeating-linear-gradient(135deg,#1f1f23 0 6px,#26262b 6px 12px);display:grid;place-items:center;color:var(--muted);font-size:9.5px;text-align:center;line-height:1.2}
-.proj b{display:block;font-weight:600;font-size:13px;color:#f0f0f2}
-.proj .meta{display:block;color:var(--muted);font-size:11px;margin-top:1px}
-.proj .stats{display:flex;gap:14px;margin-top:6px}
-.proj .stats em{font-style:normal;font-size:12px;color:#f0f0f2;font-variant-numeric:tabular-nums}
-.proj .stats small{display:block;font-size:9.5px;color:var(--muted)}
-.proj .tag{position:absolute;top:8px;right:8px;height:18px;padding:0 7px;border-radius:999px;background:rgba(201,184,255,.18);color:#d9ccff;font-size:9.5px;font-weight:600;display:inline-flex;align-items:center}
-.projnote{margin-top:8px;color:var(--muted);font-size:11px}
+.proj{display:block;width:100%;text-align:left;padding:10px 34px 10px 12px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);position:relative}
+.proj::after{content:"\2192";position:absolute;right:12px;top:50%;translate:0 -50%;color:var(--muted)}
+.proj:hover{background:rgba(255,255,255,.1)}
+.proj b{display:block;font-weight:600;font-size:13px;line-height:1.3;color:#f0f0f2}
+.proj .meta{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.case{margin:auto;width:min(560px,92vw);max-height:86vh;overflow:auto;padding:24px;border-radius:16px;background:#17171a;color:var(--ink);border:1px solid var(--panel-line)}
+.case::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(6px)}
+.case .x{float:right;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);font-size:18px;line-height:1}
+.case .meta{color:var(--muted);font-size:12px}
+.case h2{font-size:24px;line-height:1.15;font-weight:500;letter-spacing:-.02em;margin-top:6px}
+.case h3{font-size:12px;margin:18px 0 6px;color:var(--lav)}
+.case p,.case li{font-size:13.5px;color:#c4c4ca}
+.case ul{padding-left:18px;display:grid;gap:5px}
 
 #close{position:absolute;left:0;right:0;top:15vh;text-align:center;opacity:0;visibility:hidden;padding:0 5vw}
 #close h2{font-size:clamp(32px,5.4vw,76px);line-height:1;letter-spacing:-.035em;font-weight:500}
@@ -194,14 +201,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- small screens ---------- */
 @media(max-width:800px){
+  #s1 p,#s1 .row .ghost{display:none}
   #s1{left:0;right:0;bottom:0;max-width:none;padding:56px 5vw 5vh;background:linear-gradient(to top,rgba(7,7,7,.95) 55%,rgba(7,7,7,0))}
   .col{top:auto;bottom:3vh;left:5vw!important;right:5vw!important;width:auto}
   .col h2{font-size:24px}
   .col p.body{font-size:13px;margin:10px 0}
   .col .keys,.col .card+.card{display:none}
   .browser .view{height:96px}
-  .proj:nth-child(n+3){display:none}
-  .proj .thumb{height:46px}
+  .proj{padding-block:7px}
+  #colP p.body{display:none}
   #colP{width:auto}
   .axis{height:112px}
   .panel.hide-m{display:none}
@@ -283,13 +291,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <span class="clock" id="clock" aria-label="Time in Mumbai">00:00:00</span>
   <span class="live">Mumbai, India</span>
   <nav aria-label="Sections">
-    <button type="button" data-go="0.34">Services</button>
-    <button type="button" data-go="0.63">Websites</button>
-    <button type="button" data-go="0.83">Projects</button>
+    <button type="button" data-go="0.34">Expertise</button>
+    <button type="button" data-go="0.83">Work</button>
     <button type="button" data-go="1.05">Experience</button>
   </nav>
-  <a class="btn cv" href="assets/Gautam-CV.pdf" download>Download CV</a>
-  <a class="btn book" href="#book" data-go="1.2">Book a call</a>
+  <!-- CV link returns once Gautam approves a current CV (Q10.5). -->
+  <a class="btn book" href="#book" data-go="1.2">Let's talk</a>
 </nav>
 
 <div id="spacer"></div>
@@ -298,7 +305,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div id="frame">
     <div id="glow"></div>
     <div id="hello" aria-hidden="true"></div>
-    <canvas id="gl" role="img" aria-label="Campaign results: approximately 1.5 crore rupees in ad spend, approximately 3.5 crore rupees in revenue, and an estimated 15 to 20 thousand leads."></canvas>
+    <canvas id="gl" role="img" aria-label="Interactive particle artwork illustrating how I work: plan, build, improve."></canvas>
     <button type="button" id="orbServices" hidden aria-expanded="false" aria-label="Explore marketing services" aria-controls="orbLabels">
     </button>
     <span id="orbLabels" aria-hidden="true">
@@ -308,40 +315,43 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <span class="orbItem" style="--x:24%;--y:66%;--mx:28%;--my:68%;--r:-5deg;--delay:265ms;--dx:-8px;--dy:-9px"><img src="assets/icons/whatsapp.svg" alt="">WhatsApp<small>Automation</small></span>
       <span class="orbItem" style="--x:71%;--y:87%;--mx:60%;--my:73%;--r:3deg;--delay:300ms;--dx:7px;--dy:-8px"><img src="assets/icons/react.svg" alt="">Landing pages<small>Design &amp; build</small></span>
     </span>
-    <div id="result" role="status" aria-live="polite" aria-atomic="true"><div id="metric"><span></span><strong></strong><p></p><em id="orbTip"></em><button type="button" id="nextResult">Explore results &darr;</button></div></div>
+    <div id="result" role="status" aria-live="polite" aria-atomic="true"><div id="metric"><span></span><strong></strong><p></p><em id="orbTip"></em><button type="button" id="nextResult">See how I work &darr;</button></div></div>
 
     <div id="s1">
-      <div class="row"><span class="chip"><span class="dot"></span>Head of Digital Marketing</span><span class="chip ghost">Real estate · Mumbai</span></div>
-      <h1>I run performance marketing for real estate. <span>Meta, Google, LinkedIn and WhatsApp.</span></h1>
+      <div class="row"><span class="chip"><span class="dot"></span>Performance Marketing &amp; Growth Strategy</span><span class="chip ghost">Mumbai, India</span></div>
+      <h1>I build the systems behind growth.</h1>
+      <p class="chan">Meta · Google · LinkedIn · WhatsApp · Web · AI</p>
+      <p>From the first impression to the next business opportunity, I connect strategy, creative, performance marketing and technology.</p>
     </div>
 
     <div id="hint" aria-hidden="true">Scroll</div>
     <div id="cardTitle">
       <span class="chip"><span class="dot"></span>Services</span>
-      <h2>Every channel, <span>in one launch.</span></h2>
+      <h2>Every channel. <span>One objective.</span></h2>
+      <p>Make the campaign, the customer journey and the sales process work together.</p>
     </div>
   </div>
 
-  <!-- PANELS (scene 2). Photos are stand-ins: replace with real project photos and ad creatives. -->
+  <!-- PANELS (scene 2). Stock photos, labelled as such, until approved project photos and ad creatives arrive (Q4.7, Q4.8). -->
   <figure class="panel photo-card hide-m" data-i="0" data-dx="-140" data-dy="-20" data-depth="1" style="left:12vw;top:21vh">
     <img src="assets/img/photo-f146722206-960.jpg" alt="Residential towers in Mumbai" data-source="stand-in">
-    <figcaption>Launches <i>Mumbai</i></figcaption>
+    <figcaption>Mumbai <i>Stock photo</i></figcaption>
   </figure>
   <figure class="panel photo-card hide-m" data-i="1" data-dx="-120" data-dy="30" data-depth="0.7" style="left:15.5vw;top:43vh">
     <img src="assets/img/photo-f106140085-960.jpg" alt="A tall residential tower beside the sea" data-source="stand-in">
-    <figcaption>Seafront <i>Mumbai</i></figcaption>
+    <figcaption>Seafront <i>Stock photo</i></figcaption>
   </figure>
   <div class="panel pill-btn hide-m" data-i="2" data-dx="-160" data-dy="0" data-depth="1.2" style="left:5vw;top:40vh">Add campaign <b>+</b></div>
 
-  <div class="panel toolbar hide-m" data-i="3" data-dx="140" data-dy="-30" data-depth="1.1" style="left:63vw;top:22vh">Audience<em>⌘A</em> Lookalike<em>⌘L</em> Creative<em>⌘C</em></div>
+  <div class="panel toolbar hide-m" data-i="3" data-dx="140" data-dy="-30" data-depth="1.1" style="left:63vw;top:22vh">Strategy<em>⌘S</em> Audience<em>⌘A</em> Creative<em>⌘C</em></div>
   <div class="panel channels" data-i="4" data-dx="150" data-dy="10" data-depth="0.8" style="left:70.5vw;top:30vh">
     <h3>Channels I run</h3>
-    <div class="chrow"><img src="assets/icons/meta.svg" alt=""><b>Meta Ads</b><span>Facebook, Instagram</span></div>
-    <div class="chrow"><img src="assets/icons/google-ads.svg" alt=""><b>Google Ads</b><span>Search</span></div>
-    <div class="chrow"><img src="assets/icons/linkedin.svg" alt=""><b>LinkedIn Ads</b><span>Investors</span></div>
-    <div class="chrow"><img src="assets/icons/whatsapp.svg" alt=""><b>WhatsApp</b><span>Follow-up</span></div>
+    <div class="chrow"><img src="assets/icons/meta.svg" alt=""><b>Meta Ads</b><span>Demand generation</span></div>
+    <div class="chrow"><img src="assets/icons/google-ads.svg" alt=""><b>Google Ads</b><span>Intent capture</span></div>
+    <div class="chrow"><img src="assets/icons/linkedin.svg" alt=""><b>LinkedIn Ads</b><span>Professional audiences</span></div>
+    <div class="chrow"><img src="assets/icons/whatsapp.svg" alt=""><b>WhatsApp</b><span>Lead nurturing</span></div>
   </div>
-  <div class="panel toast hide-m" data-i="5" data-dx="130" data-dy="40" data-depth="1.3" style="left:65vw;top:64vh"><i>✓</i>New lead answered on WhatsApp</div>
+  <div class="panel toast hide-m" data-i="5" data-dx="130" data-dy="40" data-depth="1.3" style="left:65vw;top:64vh"><i>✓</i>Demo: new enquiry ready for follow-up</div>
   <div class="panel composer" data-i="6" data-dx="0" data-dy="90" data-depth="0.5" style="left:34vw;top:69vh">
     <div class="typed" id="typed"></div>
     <div class="bar">
@@ -354,54 +364,43 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <!-- COLUMN 3: websites (globe on the left) -->
   <section class="col" id="col3" aria-label="Websites">
-    <div class="chips" data-i="0"><span class="chip"><span class="dot"></span>Websites</span><span class="chip ghost">Built to capture a lead</span></div>
-    <h2 data-i="1">I build the sites the ads land on. <span>React, WordPress and Shopify.</span></h2>
-    <p class="body" data-i="2">Fast project sites and landing pages, from design to launch, so the enquiry the ad paid for does not get lost.</p>
-    <div class="keys" data-i="3"><span class="chip">Landing pages</span><span class="chip">Project sites</span><span class="chip">Online shops</span></div>
+    <div class="chips" data-i="0"><span class="chip"><span class="dot"></span>Websites</span><span class="chip ghost">Campaign to next step</span></div>
+    <h2 data-i="1">The experience doesn't end at the click. <span>React, WordPress and Shopify.</span></h2>
+    <p class="body" data-i="2">I build digital experiences designed to connect campaign intent with a clear next step.</p>
+    <div class="keys" data-i="3"><span class="chip">Lead-generation websites</span><span class="chip">Business websites</span><span class="chip">E-commerce</span></div>
     <div class="card" data-i="4">
-      <h3>Sites I have built <span class="seg" role="group" aria-label="Site type">
-        <button type="button" aria-pressed="true" data-v="landing">Landing</button><button type="button" aria-pressed="false" data-v="project">Project</button><button type="button" aria-pressed="false" data-v="shop">Shop</button></span></h3>
+      <h3>Site types <span class="seg" role="group" aria-label="Site type">
+        <button type="button" aria-pressed="true" data-v="landing">Lead-gen</button><button type="button" aria-pressed="false" data-v="project">Business</button><button type="button" aria-pressed="false" data-v="shop">Shop</button></span></h3>
       <div class="browser"><div class="top"><i></i><i></i><i></i><span></span></div>
         <div class="view" id="view"></div></div>
-      <!-- SLOT: replace the drawn page above with a real screenshot of a site Gautam built -->
-      <div class="slotnote">Screenshots of real sites go here.</div>
+      <!-- SLOT: replace the drawn page above with approved screenshots once Gautam confirms his role on each site (Q5.3) -->
+      <div class="slotnote">Illustrative layouts.</div>
     </div>
     <div class="card" data-i="5"><h3>Built with</h3><div class="tools">
       <img src="assets/icons/react.svg" alt="React"><img src="assets/icons/wordpress.svg" alt="WordPress"><img src="assets/icons/shopify.svg" alt="Shopify"></div></div>
   </section>
 
-  <!-- COLUMN P: projects (globe stays on the left, like Websites). Everything here is a PLACEHOLDER until Gautam returns CONTENT-QUESTIONNAIRE.md section 6. -->
-  <section class="col" id="colP" aria-label="Projects">
-    <div class="chips" data-i="0"><span class="chip"><span class="dot"></span>Projects</span><span class="chip ghost">Case studies</span></div>
-    <!-- SLOT: headline is the suggestion from Q6.A -->
-    <h2 data-i="1">Work I have shipped. <span>Results I can show.</span></h2>
-    <p class="body" data-i="2">Launches, websites and automations, each with the challenge, what I did and the result.</p>
-    <div class="keys" data-i="3"><span class="chip">Challenge</span><span class="chip">What I did</span><span class="chip">Result</span></div>
-    <div class="card" data-i="4">
-      <h3>Selected projects <span class="seg" role="group" aria-label="Project type">
-        <button type="button" aria-pressed="true" data-v="all">All</button><button type="button" aria-pressed="false" data-v="campaign">Campaigns</button><button type="button" aria-pressed="false" data-v="website">Websites</button></span></h3>
+  <!-- COLUMN P: projects (globe stays on the left, like Websites). Anonymised; no outcome figures until verified (Q6). -->
+  <section class="col" id="colP" aria-label="Work">
+    <div class="chips" data-i="0"><span class="chip"><span class="dot"></span>Selected projects</span><span class="chip ghost">Real estate</span></div>
+    <h2 data-i="1">The work <span>behind the strategy.</span></h2>
+    <p class="body" data-i="2">Selected projects across campaigns, creative direction and lead journeys. Open one for the challenge and approach.</p>
+    <div class="card" data-i="3">
       <div class="projlist" id="projlist">
-        <!-- SLOT x3: copy one <article class="proj"> per project. Fill from section 6 (P1.1 to P1.13). Stats stay "—" until real numbers arrive. -->
-        <article class="proj" data-type="campaign"><div class="thumb">Cover image<br>(P1.12)</div>
-          <div><b>Project name</b><span class="meta">Client · Location · Year</span>
-          <div class="stats"><em>—<small>Leads</small></em><em>—<small>Cost per lead</small></em><em>—<small>Site visits</small></em></div></div><span class="tag">Campaign</span></article>
-        <article class="proj" data-type="website"><div class="thumb">Cover image<br>(P2.12)</div>
-          <div><b>Project name</b><span class="meta">Client · Location · Year</span>
-          <div class="stats"><em>—<small>Page speed</small></em><em>—<small>Conversion</small></em><em>—<small>Form fills</small></em></div></div><span class="tag">Website</span></article>
-        <article class="proj" data-type="campaign"><div class="thumb">Cover image<br>(P3.12)</div>
-          <div><b>Project name</b><span class="meta">Client · Location · Year</span>
-          <div class="stats"><em>—<small>Leads</small></em><em>—<small>Cost per lead</small></em><em>—<small>Bookings</small></em></div></div><span class="tag">Campaign</span></article>
+        <button type="button" class="proj" data-case="case1" aria-haspopup="dialog"><b>Taking a South Mumbai luxury address to Dubai.</b><span class="meta">Luxury residential · South Mumbai and Dubai</span></button>
+        <button type="button" class="proj" data-case="case2" aria-haspopup="dialog"><b>Don't move out. Move up.</b><span class="meta">Residential upgrade · Andheri East</span></button>
+        <button type="button" class="proj" data-case="case3" aria-haspopup="dialog"><b>A commercial campaign built around a profession.</b><span class="meta">Commercial offices · Bandra East</span></button>
+        <button type="button" class="proj" data-case="case4" aria-haspopup="dialog"><b>Designing for the buyer, not just the click.</b><span class="meta">Premium residential · Dadar East</span></button>
       </div>
-      <div class="projnote">Placeholder cards. Real projects and numbers go here.</div>
     </div>
   </section>
 
   <!-- COLUMN 4: experience (globe on the right) -->
   <section class="col" id="col4" aria-label="Experience">
-    <div class="chips" data-i="0"><span class="chip"><span class="dot"></span>Experience</span><span class="chip ghost">Four years</span></div>
+    <div class="chips" data-i="0"><span class="chip"><span class="dot"></span>Experience</span><span class="chip ghost">Cross-disciplinary experience</span></div>
     <h2 data-i="1">From building sites. <span>To running the growth.</span></h2>
-    <p class="body" data-i="2">Web development first, then real estate performance marketing, now leading it.</p>
-    <div class="keys" data-i="3"><span class="chip">Plan<em>⌘1</em></span><span class="chip">Launch<em>⌘2</em></span><span class="chip">Measure<em>⌘3</em></span></div>
+    <p class="body" data-i="2">My work connects web development, marketing and the realities of selling.</p>
+    <div class="keys" data-i="3"><span class="chip">Understand<em>⌘1</em></span><span class="chip">Execute<em>⌘2</em></span><span class="chip">Improve<em>⌘3</em></span></div>
     <div class="card" data-i="4">
       <h3>Career <span class="chip ghost">2021 to now</span></h3>
       <div class="axis" id="axis"></div>
@@ -418,18 +417,41 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <!-- CLOSE -->
   <section id="close" aria-label="Contact">
-    <h2>Let's fill <span>your next launch.</span></h2>
-    <p>Tell me about the project and I reply with how I would run it. English, Hindi or German.</p>
+    <h2>Let's build <span>what comes next.</span></h2>
+    <p>Tell me what you're working on, whether it's a campaign, a digital experience or a wider growth challenge. Let's explore how I can help.</p>
     <div class="actions" id="book">
-      <!-- CONTACT SLOT: replace the placeholder address once Gautam confirms what to publish -->
-      <a class="primary" href="mailto:hello@gautam.example">Book a call</a>
-      <a class="second" href="assets/Gautam-CV.pdf" download>Download CV</a>
+      <!-- CONTACT SLOT: add the verified email or booking link, LinkedIn and approved CV (Q10). No placeholder links. -->
     </div>
   </section>
-  <div id="foot">© 2026 Gautam Mewada · Mumbai · Photographs via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; product names and logos are trademarks of their owners</div>
+  <div id="foot">© <span id="year">2026</span> Gautam Mewada · Mumbai, India · Photographs via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; product names and logos are trademarks of their owners</div>
 </div>
 
-<noscript><div class="noscript"><div><h1>Gautam Mewada</h1><p>Real estate performance marketing in Mumbai.</p></div></div></noscript>
+<dialog class="case" id="case1" aria-labelledby="case1t">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <p class="meta">Luxury residential · South Mumbai and Dubai</p><h2 id="case1t">Taking a South Mumbai luxury address to Dubai.</h2>
+  <h3>The challenge</h3><p>A premium Mumbai residential offer needed a different approach for internationally based prospects: move beyond casual online interest to qualified, appointment-led conversations.</p>
+  <h3>The approach</h3><ul><li>Location, legacy and investment-consideration messaging for high-value buyers</li><li>Audience segmentation for Dubai-based prospects, with creative built around private appointments</li><li>Qualifying questions on budget, purchase timeframe and meeting format</li><li>Prospecting and retargeting structured around the event timeline</li><li>Cost per attended qualified meeting as the priority measure, ahead of raw lead volume</li></ul>
+</dialog>
+<dialog class="case" id="case2" aria-labelledby="case2t">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <p class="meta">Residential upgrade · Andheri East</p><h2 id="case2t">Don't move out. Move up.</h2>
+  <h3>The challenge</h3><p>A local upgrade proposition needed messaging relevant to buyers who already know the neighbourhood, aimed at qualified conversations and site visits.</p>
+  <h3>The approach</h3><ul><li>Neighbourhood-led positioning instead of generic luxury messaging</li><li>Angles around upgrading, commute, amenities and value</li><li>Micro-market audience segmentation and creative testing</li><li>Price and configuration cues in ads and qualification journeys</li><li>Retargeting and sales follow-up around site-visit intent</li></ul>
+</dialog>
+<dialog class="case" id="case3" aria-labelledby="case3t">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <p class="meta">Commercial offices · Bandra East</p><h2 id="case3t">A commercial campaign built around a profession.</h2>
+  <h3>The challenge</h3><p>Generic office advertising could attract many businesses without addressing what independent lawyers and growing law firms need: location, office size and professional use.</p>
+  <h3>The approach</h3><ul><li>Positioning around the requirements of a legal office</li><li>Size-led variants for independent professionals and larger firms</li><li>Creative concepts emphasising usable area and location</li><li>Floor-plan requests and meetings as next steps</li><li>Review of early lead relevance, with a proposal to widen office sizes and targeting</li></ul>
+</dialog>
+<dialog class="case" id="case4" aria-labelledby="case4t">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <p class="meta">Premium residential · Dadar East</p><h2 id="case4t">Designing for the buyer, not just the click.</h2>
+  <h3>The challenge</h3><p>A premium campaign needed to communicate size, location and value to serious homebuyers. Feedback on lead relevance called for another look at creative and qualification.</p>
+  <h3>The approach</h3><ul><li>Creative directions around space, location and the upgrade decision</li><li>Messaging differentiated by buyer motivation</li><li>Stronger qualification cues and higher-intent forms</li><li>Sales-team feedback used to plan creative and targeting changes</li><li>Measurement around qualified conversations and site visits</li></ul>
+</dialog>
+
+<noscript><div class="noscript"><div><h1>Gautam Mewada</h1><p>I build the systems behind growth. Performance marketing and growth strategy, Mumbai.</p></div></div></noscript>
 
 <script src="assets/three.iife.js"></script>
 <script>
@@ -446,6 +468,7 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#hello').innerHTML='<span class="intro">Hello, I&#8217;m</span><span class="name"><span class="first">GAUTAM</span><span class="last">MEWADA</span></span>';
 
 /* ------------------------------------------------ clock (Mumbai time) */
+$('#year').textContent=new Date().getFullYear();
 var clockEl=$('#clock');
 var fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 function tick(){clockEl.textContent=fmt.format(new Date())}
@@ -481,16 +504,13 @@ tick();setInterval(tick,1000);
   });
 })();
 
-/* ------------------------------------------------ project filter (placeholder cards) */
-(function(){
-  var btns=$$('#colP .seg button'),cards=$$('#projlist .proj');
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){
-      btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-      cards.forEach(function(c){c.hidden=b.dataset.v!=='all'&&c.dataset.type!==b.dataset.v});
-    });
-  });
-})();
+/* ------------------------------------------------ case study dialogs */
+$$('#projlist .proj').forEach(function(b){
+  b.addEventListener('click',function(){$('#'+b.dataset.case).showModal()});
+});
+$$('dialog.case').forEach(function(d){
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+});
 
 /* Particle artwork. Each point has a destination in each of the six shapes. */
 const canvas = $('#gl');
@@ -500,10 +520,11 @@ const caption = result.querySelector('#metric span');
 const metricBox = $('#metric');
 const explanation = result.querySelector('p');
 const nextResult = $('#nextResult');
+// The three result figures are on HOLD until verified (Q3), so this is a process illustration, not results.
 const metrics = [
-  ['\u2248\u20b91.5 Cr', 'Ad spend managed', 'Campaign budgets managed across paid advertising.'],
-  ['15\u201320K', 'Estimated leads generated', 'Enquiries generated through paid campaigns.'],
-  ['\u2248\u20b93.5 Cr', 'Revenue generated', 'Approximately 3.5 crore rupees in revenue generated.']
+  ['Plan.', 'How I work \u00b7 1 of 3', 'Understand the business, buyer and objective.'],
+  ['Build.', 'How I work \u00b7 2 of 3', 'Develop the campaign, creative and digital experience.'],
+  ['Improve.', 'How I work \u00b7 3 of 3', 'Measure lead quality, follow-up and business outcomes.']
 ];
 const tau = 2*Math.PI;
 const count = innerWidth < 800 ? 7800 : 22400;
@@ -837,10 +858,10 @@ function updateArtwork(scroll,chapter,dt,time){
     amount.textContent=hasMetric?metrics[metric][0]:'';
     caption.textContent=hasMetric?metrics[metric][1]:'';
     explanation.textContent=hasMetric?metrics[metric][2]:'';
-    nextResult.innerHTML=intro?'Explore results &darr;':metric===2?'Explore my services &darr;':'Next result &darr;';
+    nextResult.innerHTML=intro?'See how I work &darr;':metric===2?'Explore my services &darr;':'Next step &darr;';
     canvas.setAttribute('aria-label',hasMetric
       ?metrics[metric][0]+' '+metrics[metric][1]
-      :intro?'Interactive particle sphere. Hover for services, scroll for campaign results.':'Particle artwork');
+      :intro?'Interactive particle sphere. Hover for services, scroll to see how I work.':'Particle artwork');
   }
   // Keep the information readable throughout each transition.
   result.style.opacity=showInformation?1:0;
@@ -915,7 +936,7 @@ function acrossGlobe(chapter){
 var hint=$('#hint'),frame=$('#frame'),glow=$('#glow'),hello=$('#hello'),s1=$('#s1'),cardTitle=$('#cardTitle'),pill=$('#pill');
 var panels=$$('.panel'),col3=$('#col3'),colP=$('#colP'),col4=$('#col4'),close=$('#close'),foot=$('#foot'),typed=$('#typed');
 var col3i=$$('[data-i]',col3),colPi=$$('[data-i]',colP),col4i=$$('[data-i]',col4);
-var TYPE='Plan the launch campaign for a new tower in Mumbai';
+var TYPE='Plan a launch. Reach the right buyers. Measure what matters.';
 
 var W=innerWidth,Hh=innerHeight,DPR=1;
 function resize(){
@@ -955,13 +976,13 @@ function readScroll(){
 addEventListener('scroll',readScroll,{passive:true});readScroll();
 if(!reduce){
   addEventListener('wheel',function(e){
-    if(e.ctrlKey)return;e.preventDefault();
+    if(e.ctrlKey||document.querySelector('dialog[open]'))return;e.preventDefault();
     var d=e.deltaY*(e.deltaMode===1?36:e.deltaMode===2?innerHeight:1);
     d=clamp(d,-140,140);
     if(performance.now()<holdUntil)d*=.3;
     ty=clamp(ty+d*1.1,0,maxY());dir=d>0?1:-1;lastInput=performance.now();snapping=false;
   },{passive:false});
-  addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].indexOf(e.key)>-1){lastInput=performance.now();dir=(e.key==='ArrowUp'||e.key==='PageUp'||e.key==='Home')?-1:1;snapping=false}});
+  addEventListener('keydown',function(e){if(!document.querySelector('dialog[open]')&&['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].indexOf(e.key)>-1){lastInput=performance.now();dir=(e.key==='ArrowUp'||e.key==='PageUp'||e.key==='Home')?-1:1;snapping=false}});
   addEventListener('touchmove',function(){lastInput=performance.now()+600;snapping=false},{passive:true});
 }
 function goTo(g){ty=clamp(g,0,1)*maxY();snapping=true;if(reduce)scrollTo(0,ty)}
