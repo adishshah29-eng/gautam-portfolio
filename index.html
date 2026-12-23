@@ -133,6 +133,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .col{position:absolute;top:13vh;opacity:0;visibility:hidden;width:min(430px,38vw)}
 #col3{right:5vw}
 #col4,#colA{left:5vw}
+.colink{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding:13px 14px;border-radius:14px;background:rgba(26,26,29,.9);border:1px solid var(--panel-line);font-size:13px}
+.colink span{color:var(--muted)}
+.colink:hover span{color:var(--accent)}
 .quote p{font-size:17px;line-height:1.4;color:#f0f0f2;letter-spacing:-.01em}
 #colP{right:5vw;width:min(470px,40vw)}
 .col .chips{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
@@ -197,6 +200,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #close .actions a{height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:12px;font-weight:600}
 #close .primary{background:var(--accent);color:var(--accent-ink)}
 #close .second{background:rgba(255,255,255,.12)}
+#close .direct{max-width:none;margin:18px auto 0}
+#close .direct a{color:#f0f0f2;text-decoration:underline;text-underline-offset:3px}
 #foot{position:absolute;left:0;right:0;bottom:0;padding:26px 5vw 12px;text-align:center;font-size:11px;color:#a9a9ae;opacity:0;visibility:hidden;background:linear-gradient(to top,rgba(7,7,7,.92),rgba(7,7,7,0))}
 #foot a{text-decoration:underline;text-underline-offset:2px}
 
@@ -423,6 +428,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2 data-i="1">More than one <span>angle on growth.</span></h2>
     <p class="body" data-i="2">I approach growth from more than one perspective. My experience across digital marketing, property sales and technology has shaped the way I think about business challenges: understand the customer, build the right experience and measure what happens next. I work across campaign strategy, creative direction and the systems that support lead management. My focus is to turn ideas into work that is practical, clear and accountable.</p>
     <figure class="card quote" data-i="3"><p>&ldquo;A lead is the start of a conversation, not the end result. Good marketing connects the right buyer with the right next step, and makes it possible to understand what happens after the click.&rdquo;</p></figure>
+    <a class="colink" data-i="4" href="https://theleadcompany.vercel.app/" target="_blank" rel="noopener"><b>The Lead Company</b><span>Visit the website &#8599;</span></a>
   </section>
 
   <!-- CLOSE -->
@@ -435,8 +441,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <a class="second" href="https://www.linkedin.com/in/gautam-mewada-7747a4179/" target="_blank" rel="noopener">Connect on LinkedIn</a>
       <a class="second" href="assets/Gautam-CV.pdf" download>Download CV</a>
     </div>
+    <p class="direct"><a href="mailto:mewadagautam@gmail.com">mewadagautam@gmail.com</a> · <a href="tel:+918828063384">+91 88280 63384</a></p>
   </section>
-  <div id="foot">© <span id="year">2026</span> Gautam Mewada · Mumbai, India · Photographs via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; product names and logos are trademarks of their owners</div>
+  <div id="foot">© <span id="year">2026</span> Gautam Mewada · Mumbai, India · <a href="https://theleadcompany.vercel.app/" target="_blank" rel="noopener">The Lead Company</a> · Photographs via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>; product names and logos are trademarks of their owners</div>
 </div>
 
 <dialog class="case" id="case1" aria-labelledby="case1t">
