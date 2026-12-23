@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-#spacer{height:1260vh}
+#spacer{height:1420vh}
 #stage{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #stage a,#stage button{pointer-events:auto}
 
@@ -132,7 +132,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- text columns (scenes 3, 4) and close ---------- */
 .col{position:absolute;top:13vh;opacity:0;visibility:hidden;width:min(430px,38vw)}
 #col3{right:5vw}
-#col4{left:5vw}
+#col4,#colA{left:5vw}
+.quote p{font-size:17px;line-height:1.4;color:#f0f0f2;letter-spacing:-.01em}
 #colP{right:5vw;width:min(470px,40vw)}
 .col .chips{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .col h2{font-size:clamp(24px,2.6vw,36px);line-height:1.1;letter-spacing:-.025em;font-weight:500}
@@ -294,9 +295,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <button type="button" data-go="0.34">Expertise</button>
     <button type="button" data-go="0.83">Work</button>
     <button type="button" data-go="1.05">Experience</button>
+    <button type="button" data-go="1.23">About</button>
   </nav>
   <!-- CV link returns once Gautam approves a current CV (Q10.5). -->
-  <a class="btn book" href="#book" data-go="1.2">Let's talk</a>
+  <a class="btn book" href="#book" data-go="1.4">Let's talk</a>
 </nav>
 
 <div id="spacer"></div>
@@ -413,6 +415,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="card" data-i="5"><h3>Tools</h3><div class="tools">
       <img src="assets/icons/meta.svg" alt="Meta Ads"><img src="assets/icons/google-ads.svg" alt="Google Ads"><img src="assets/icons/linkedin.svg" alt="LinkedIn Ads">
       <img src="assets/icons/whatsapp.svg" alt="WhatsApp"><img src="assets/icons/openai.svg" alt="ChatGPT"></div></div>
+  </section>
+
+  <!-- COLUMN A: about (globe stays on the right, like Experience). Copy from Q8.1 and Q8.2. -->
+  <section class="col" id="colA" aria-label="About">
+    <div class="chips" data-i="0"><span class="chip"><span class="dot"></span>About</span></div>
+    <h2 data-i="1">More than one <span>angle on growth.</span></h2>
+    <p class="body" data-i="2">I approach growth from more than one perspective. My experience across digital marketing, property sales and technology has shaped the way I think about business challenges: understand the customer, build the right experience and measure what happens next. I work across campaign strategy, creative direction and the systems that support lead management. My focus is to turn ideas into work that is practical, clear and accountable.</p>
+    <figure class="card quote" data-i="3"><p>&ldquo;A lead is the start of a conversation, not the end result. Good marketing connects the right buyer with the right next step, and makes it possible to understand what happens after the click.&rdquo;</p></figure>
   </section>
 
   <!-- CLOSE -->
@@ -725,15 +735,17 @@ try{
   console.warn('Particle graphics unavailable',error);
 }
 
-// Scroll mapping. Chapter positions (pn) run 0 to 1.2. The hero takes 360vh for chapters 0 to .2,
+// Scroll mapping. Chapter positions (pn) run 0 to 1.4. The hero takes 360vh for chapters 0 to .2,
 // then every chapter unit costs 800vh. The Projects scene is a pause of GAP chapters inserted at HOLD:
 // the older scenes freeze there (globe stays left, as for Websites) while Projects plays on pn.
-const HERO=360,PER=800,GAP=.20,HOLD=.705;
-const TOT=HERO+PER*(1+GAP-.2);
+// About is a second pause at HOLD2, with the globe on the right, as for Experience.
+const HERO=360,PER=800,GAP=.20,HOLD=.705,HOLD2=.905;
+const TOT=HERO+PER*(1+2*GAP-.2);
 function chapterPosition(scroll){var v=scroll*TOT;return v<HERO?v/HERO*.2:.2+(v-HERO)/PER}
 function scrollPosition(pn){return (pn<.2?pn/.2*HERO:HERO+(pn-.2)*PER)/TOT}
-function toOld(pn){return pn<HOLD?pn:pn<HOLD+GAP?HOLD:pn-GAP}
-function toNew(c){return c<HOLD?c:c+GAP}
+function unpause(v,at){return v<at?v:v<at+GAP?at:v-GAP}
+function toOld(pn){return unpause(unpause(pn,HOLD),HOLD2)}
+function toNew(c){var v=c<HOLD2?c:c+GAP;return v<HOLD?v:v+GAP}
 // The earlier scenes were timed against the old scroll fraction ("legacy"). These convert between the two.
 function legacyScroll(c){return c<.20?c*.36/.20:.36+(c-.20)*.64/.80}
 function legacyChapter(L){return L<.36?L*.20/.36:.20+(L-.36)*.80/.64}
@@ -934,8 +946,8 @@ function acrossGlobe(chapter){
 
 /* ------------------------------------------------ elements */
 var hint=$('#hint'),frame=$('#frame'),glow=$('#glow'),hello=$('#hello'),s1=$('#s1'),cardTitle=$('#cardTitle'),pill=$('#pill');
-var panels=$$('.panel'),col3=$('#col3'),colP=$('#colP'),col4=$('#col4'),close=$('#close'),foot=$('#foot'),typed=$('#typed');
-var col3i=$$('[data-i]',col3),colPi=$$('[data-i]',colP),col4i=$$('[data-i]',col4);
+var panels=$$('.panel'),col3=$('#col3'),colP=$('#colP'),col4=$('#col4'),colA=$('#colA'),close=$('#close'),foot=$('#foot'),typed=$('#typed');
+var col3i=$$('[data-i]',col3),colPi=$$('[data-i]',colP),col4i=$$('[data-i]',col4),colAi=$$('[data-i]',colA);
 var TYPE='Plan a launch. Reach the right buyers. Measure what matters.';
 
 var W=innerWidth,Hh=innerHeight,DPR=1;
@@ -961,9 +973,9 @@ addEventListener('pointermove',function(e){hasPtr=true;mx=e.clientX/W*2-1;my=-(e
 var target=0,p=0;
 var maxY=function(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)};
 var sy=scrollY,ty=scrollY,lastInput=0,dir=1,snapping=false,ownScroll=false,holdUntil=0;
-var RESTS=[0,...[.10,.20,.30].map(fromLegacy),...[.36,.64,.83,1.07,1.2].map(scrollPosition)];
+var RESTS=[0,...[.10,.20,.30].map(fromLegacy),...[.36,.64,.83,1.07,1.23,1.4].map(scrollPosition)];
 var ZONES=[[.018,.084],[.119,.183],[.219,.283]].map(z=>z.map(fromLegacy)).concat([[fromLegacy(.335),scrollPosition(.31)]],
-  [[.41,.59],[.68,.78],[.87,1.03],[1.12,1.195]].map(zone=>zone.map(scrollPosition)));
+  [[.41,.59],[.68,.78],[.87,1.03],[1.11,1.19],[1.28,1.395]].map(zone=>zone.map(scrollPosition)));
 function readScroll(){
   target=clamp(scrollY/maxY(),0,1);
   if(Math.abs(scrollY-sy)>3&&!ownScroll){
@@ -1066,8 +1078,10 @@ function frameLoop(now){
   show(col3,e3>0&&x3<1?1:0);stagger(col3i,e3,x3);
   var eP=seg(pn,.745,.805),xP=seg(pn,.85,.89);
   show(colP,eP>0&&xP<1?1:0);stagger(colPi,eP,xP);
-  var e4=seg(p,.80,.865),x4=seg(p,.915,.942);
+  var e4=seg(p,.80,.865),x4=seg(pn,1.115,1.15);
   show(col4,e4>0&&x4<1?1:0);stagger(col4i,e4,x4);
+  var eA=seg(pn,1.145,1.205),xA=seg(pn,1.25,1.29);
+  show(colA,eA>0&&xA<1?1:0);stagger(colAi,eA,xA);
   var e5=sm(seg(p,.945,.985));
   show(close,e5);close.style.transform='translateY('+((1-e5)*24)+'px)';
   show(foot,sm(seg(p,.965,1)));
